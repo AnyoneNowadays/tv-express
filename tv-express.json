@@ -1,28 +1,24 @@
 const express = require("express");
 const app = express();
 
-app.get("/api/search", async (req,res) =>
-{
+app.get("/api/search", async (req, res) => {
     const q = req.query.q;
 
-    const archive =
-        await fetch(
-            `https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&output=json`
-        );
+    const archive = await fetch(
+        `https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&output=json`
+    );
 
-    const data =
-        await archive.json();
+    const data = await archive.json();
 
-    const results =
-        data.response.docs.map(item =>
-        ({
-            title: item.title,
-            year: item.year,
-            url:
-            `https://archive.org/details/${item.identifier}`
-        }));
+    const results = data.response.docs.map(item => ({
+        title: item.title,
+        year: item.year,
+        url: `https://archive.org/details/${item.identifier}`
+    }));
 
     res.json(results);
 });
 
-app.listen(3000);
+app.listen(3000, () => {
+    console.log("TV search server running on port 3000");
+});
